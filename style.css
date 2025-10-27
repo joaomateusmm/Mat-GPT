@@ -1,0 +1,927 @@
+@keyframes bgColorChange {
+  0% {
+    background-color: #654aff;
+  }
+  50% {
+    background-color: #4049f0;
+  }
+  100% {
+    background-color: #ad96ff;
+  }
+}
+
+/* gentle radial pulse for page 3 illumination */
+@keyframes radialPulse {
+  0% {
+    opacity: 1.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(1.035);
+  }
+  100% {
+    opacity: 1.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* From Uiverse.io by milegelu */
+.button {
+  --bezier: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --edge-light: hsla(0, 0%, 50%, 0.8);
+  --text-light: rgba(255, 255, 255, 0.4);
+  --back-color: 240, 40%;
+
+  cursor: pointer;
+  padding: 0.7em 1em;
+  border-radius: 0.5em;
+  min-height: 2.4em;
+  min-width: 3em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  font-weight: bold;
+
+  background: linear-gradient(
+    140deg,
+    hsla(var(--back-color), 50%, 1) min(2em, 20%),
+    hsla(var(--back-color), 50%, 0.6) min(8em, 100%)
+  );
+  color: hsla(0, 0%, 90%);
+  border: 0;
+  box-shadow: inset 0.4px 1px 4px var(--edge-light);
+
+  transition: all 0.3s var(--bezier);
+}
+
+.button:hover {
+  --edge-light: hsla(0, 0%, 50%, 1);
+  text-shadow: 0px 0px 10px var(--text-light);
+  box-shadow: inset 0.4px 1px 4px var(--edge-light),
+    2px 4px 8px hsla(0, 0%, 0%, 0.295);
+  transform: scale(1.1);
+}
+
+.button:active {
+  --text-light: rgba(255, 255, 255, 1);
+
+  background: linear-gradient(
+    140deg,
+    hsla(var(--back-color), 50%, 1) min(2em, 20%),
+    hsla(var(--back-color), 50%, 0.6) min(8em, 100%)
+  );
+  box-shadow: inset 0.4px 1px 8px var(--edge-light),
+    0px 0px 8px hsla(var(--back-color), 50%, 0.6);
+  text-shadow: 0px 0px 20px var(--text-light);
+  color: hsla(0, 0%, 100%, 1);
+  letter-spacing: 0.1em;
+  transform: scale(1);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: #050b17;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.main-nav li a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.main-nav li a:hover {
+  color: #c9c0ff;
+}
+
+.btn-header {
+  padding: 15px 25px;
+  background: #32367e;
+  background: linear-gradient(
+    36deg,
+    rgba(50, 54, 126, 0.4) 0%,
+    rgba(44, 47, 99, 0.75) 100%
+  );
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.btn-header:hover {
+  filter: brightness(1.3);
+  transform: scale(1.05);
+}
+
+.btn-header:active {
+  transform: scale(0.95);
+}
+
+.text-main {
+  text-align: center;
+  max-width: 900px;
+  color: #ffffff;
+  position: absolute;
+  left: 50%;
+  margin-top: 80px;
+  transform: translate(-50%, 0%);
+  font-family: "Clash Display";
+  font-weight: 500;
+  font-size: 48px;
+  span {
+    font-family: "Clash Display";
+    animation: bgColorChange 3s infinite alternate;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-left: 8px;
+  }
+}
+
+.container-main {
+  position: relative; /* mantém o conteúdo acima das luzes */
+  z-index: 1; /* garante que as elipses fiquem sobre a imagem de iluminação */
+  min-height: 100vh; /* ocupa a tela inteira verticalmente */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 90px;
+}
+
+.left {
+  margin-top: 55px;
+}
+
+/* container que contém a imagem de iluminação (fundo) */
+.container-luzes {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  z-index: 2; /* atrás do .container-main */
+  pointer-events: none; /* não bloqueia interações */
+}
+
+.luzes-laterais {
+  margin-top: 150px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* cobre toda a área sem distorcer */
+  display: block;
+  opacity: 1;
+  z-index: 1;
+}
+
+.quadrado {
+  width: 451px;
+  height: 451px;
+  border-radius: 45px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden; /* garante que as imagens fiquem recortadas pelo border-radius */
+  z-index: 2;
+}
+
+/* Empilha as duas imagens dentro de .quadrado uma sobre a outra
+   - a primeira imagem (índice 1) fica por baixo
+   - a segunda imagem (índice 2) fica por cima (abstract)
+   Ambas ocupam 100% do quadrado e usam object-fit para manter proporção */
+.quadrado img {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none; /* imagens não devem bloquear cliques nos controles */
+}
+
+.quadrado img.bg {
+  z-index: 1;
+}
+
+.quadrado img.abstract {
+  mix-blend-mode: lighten;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.quadrado-container-1 {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  z-index: 3;
+  width: calc(100% - 40px);
+}
+
+.btn-1 {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(50, 54, 126, 0.35);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffffc0;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.btn-1:hover {
+  transform: scale(1.05);
+  background-color: rgba(50, 54, 126, 0.5);
+}
+
+.btn-1:active {
+  transform: scale(0.95);
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+}
+
+.logo-name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 500;
+  z-index: 3;
+  p {
+    list-style: none;
+    text-decoration: none;
+    font-family: "Clash Display";
+    font-size: 35px;
+    font-weight: 400;
+  }
+}
+
+.btn-2 {
+  width: 48px;
+  height: 48px;
+  background-color: #151848;
+  color: #654aff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 3;
+  transition: all 0.4s ease;
+}
+
+.btn-2:hover {
+  transform: scale(1.05);
+  background-color: rgba(50, 54, 126, 0.5);
+}
+
+.btn-2:active {
+  transform: scale(0.95);
+}
+
+.caixa-dialogo-1 {
+  position: absolute;
+  width: 310px;
+  height: 45px;
+  top: 90px;
+  left: 118px;
+  background: #6c74ff;
+  background: linear-gradient(
+    50deg,
+    rgba(108, 116, 255, 1) 0%,
+    rgba(82, 92, 255, 1) 100%
+  );
+  border-radius: 32px 62px 0px 32px;
+  color: #fff;
+  font-size: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  p {
+    margin-left: 18px;
+    font-weight: 500;
+  }
+}
+
+.caixa-dialogo-2 {
+  position: absolute;
+  width: 259px;
+  height: 45px;
+  top: 155px;
+  left: 23px;
+  background: rgba(159, 166, 255, 0.25);
+  backdrop-filter: blur(6px);
+  border-radius: 62px 32px 32px 0px;
+  color: #fff;
+  font-size: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  p {
+    margin-right: 15px;
+    font-weight: 500;
+  }
+}
+
+.caixa-dialogo-3 {
+  position: absolute;
+  width: 338px;
+  height: 122px;
+  top: 225px;
+  left: 23px;
+  background: rgba(159, 166, 255, 0.25);
+  backdrop-filter: blur(6px);
+  border-radius: 32px;
+  color: #fff;
+  font-size: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  p {
+    margin-left: 15px;
+    margin-top: 15px;
+    font-weight: 500;
+  }
+}
+
+.caixa-lings {
+  position: absolute;
+  width: 180px;
+  height: 45px;
+  bottom: 15px;
+  left: 80px;
+  color: #fff;
+  font-size: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  p {
+    font-weight: 500;
+  }
+}
+
+.ling {
+  cursor: pointer;
+  background: #6c74ff;
+  background: linear-gradient(
+    50deg,
+    rgba(108, 116, 255, 1) 0%,
+    rgba(82, 92, 255, 1) 100%
+  );
+  padding: 10px 20px;
+  border-radius: 40px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.ling:active {
+  transform: scale(0.95);
+}
+
+.area-form {
+  position: absolute;
+  width: 406px;
+  height: 67px;
+  top: 365px;
+  left: 23px;
+  background: #151848;
+  background: linear-gradient(
+    98deg,
+    rgba(21, 24, 72, 1) 0%,
+    rgba(10, 12, 39, 1) 23%,
+    rgba(13, 17, 71, 1) 70%,
+    rgba(21, 24, 72, 1) 100%
+  );
+  backdrop-filter: blur(4px);
+  border-radius: 32px;
+  color: #fff;
+  font-size: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  p {
+    margin-left: 15px;
+    margin-top: 15px;
+    font-weight: 500;
+  }
+}
+
+/* textarea dentro da area-form */
+.area-form form {
+  margin-right: 70px;
+  width: 85%;
+  height: 65%;
+}
+
+.area-form textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  color: #9398ff;
+  font-size: 21px;
+  font-family: inherit;
+  outline: none;
+  overflow-y: auto; /* mostra scrollbar só quando necessário */
+}
+
+.area-form textarea::placeholder {
+  font-size: 21px;
+  color: rgba(50, 54, 126, 1);
+}
+
+.area-form textarea:focus {
+  /* opcional: leve glow para foco */
+  box-shadow: none;
+}
+
+/* scrollbar: hidden por padrão e exibida apenas quando o textarea tiver overflow
+   Usamos a classe .has-overflow (controlada por JS) para ativar a aparência */
+.area-form textarea::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.area-form textarea.has-overflow::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.area-form textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+.area-form textarea.has-overflow::-webkit-scrollbar-thumb {
+  background: rgba(108, 116, 255, 0.5);
+  border-radius: 999px;
+  border: 2px solid rgba(21, 24, 72, 0);
+}
+.area-form textarea.has-overflow::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 116, 255, 0.8);
+}
+
+/* Firefox */
+.area-form textarea {
+  scrollbar-width: none;
+  scrollbar-color: rgba(108, 116, 255, 0.5) transparent;
+}
+.area-form textarea.has-overflow {
+  scrollbar-width: thin;
+}
+
+.btn-send {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  bottom: 10px;
+  right: 10px;
+  background: #6c74ff;
+  background: linear-gradient(
+    50deg,
+    rgba(108, 116, 255, 1) 0%,
+    rgba(82, 92, 255, 1) 100%
+  );
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffffc0;
+  transition: all 0.4s ease;
+}
+
+.btn-send:hover {
+  transform: scale(1.05);
+}
+
+.btn-send:active {
+  transform: scale(0.95);
+}
+
+/* Página 02 - Página 02 - Página 02 - Página 02 - Página 02 - */
+
+.container-2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+}
+
+.container-2-text {
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  h1 {
+    font-size: 52px;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  p {
+    font-size: 16px;
+    max-width: 433.37px;
+    font-weight: 400;
+  }
+}
+
+.desc-1 {
+  margin-bottom: 12px;
+}
+
+.desc-2 {
+  color: rgba(209, 186, 255, 0.5);
+  margin-bottom: 26px;
+}
+
+.btn-3 {
+  width: 176.34px;
+  height: 65px;
+  border-radius: 85px;
+  border: none;
+  font-size: 22px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(
+    36deg,
+    rgba(50, 54, 126, 0.4) 0%,
+    rgba(44, 47, 99, 0.75) 100%
+  );
+}
+
+.btn-3:hover {
+  transform: scale(1.05);
+}
+
+.container-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.linha-1 {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.linha-2 {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.card-1 {
+  width: 257px;
+  height: 318px;
+  background: linear-gradient(50deg, #050b17, #32367e);
+  border-radius: 25px;
+  border: rgba(93, 99, 205, 0.65) 2px solid;
+  background-image: url(/assets/cards/card-1.png);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card-2 {
+  width: 257px;
+  height: 318px;
+  background: linear-gradient(50deg, #050b17, #32367e);
+  border-radius: 25px;
+  border: rgba(93, 99, 205, 0.65) 2px solid;
+  background-image: url(/assets/cards/card-2.png);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card-3 {
+  width: 257px;
+  height: 318px;
+  background: linear-gradient(50deg, #050b17, #32367e);
+  border-radius: 25px;
+  border: rgba(93, 99, 205, 0.65) 2px solid;
+  background-image: url(/assets/cards/card-3.png);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card-4 {
+  width: 257px;
+  height: 318px;
+  background: linear-gradient(50deg, #050b17, #32367e);
+  border-radius: 25px;
+  border: rgba(93, 99, 205, 0.65) 2px solid;
+  background-image: url(/assets/cards/card-4.png);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card-5 {
+  width: 539px;
+  height: 318px;
+  background: linear-gradient(50deg, #050b17, #32367e);
+  border-radius: 25px;
+  border: rgba(93, 99, 205, 0.65) 2px solid;
+  background-image: url(/assets/cards/card-5.png);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+/* Página 3 - Página 3 - Página 3 - Página 3 - Página 3 - Página 3 - */
+
+.container-3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* make container-3 a positioned container that fills the viewport
+   so we can absolutely center the logo+radial inside it */
+.container-3 {
+  position: relative;
+  min-height: 100vh;
+}
+
+.text-main-3 {
+  margin-top: 90px;
+  margin-bottom: 10px;
+  color: #fff;
+  text-align: center;
+  width: 600px;
+  font-weight: 500;
+  font-size: 48px;
+}
+
+.lado-esquerdo {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin-right: 200px;
+}
+
+.conexoes-esquerdo {
+  margin-right: 100px;
+  margin-left: -330px;
+}
+
+.lado-meio {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* center the pair of images in the middle of .container-3 (viewport) */
+.lado-meio {
+  position: absolute; /* remove from flow so it won't shift layout */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0; /* no intrinsic size; children are absolutely positioned */
+  height: 0;
+  pointer-events: none; /* let interactions pass through unless child should be interactive */
+}
+
+/* stack and size the two images inside .lado-meio */
+.lado-meio img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  pointer-events: none;
+}
+
+.lado-meio img:nth-child(1) {
+  /* circular logo (placed above radial) */
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  z-index: 3;
+  object-fit: cover;
+}
+
+.lado-meio img:nth-child(2) {
+  /* radial illumination behind the logo */
+  height: auto;
+  z-index: 2;
+  mix-blend-mode: screen;
+  /* subtle pulsing animation */
+  animation: radialPulse 5s ease-in-out infinite;
+}
+
+.conexoes-direito {
+  margin-left: 100px;
+  margin-right: -330px;
+}
+
+.lado-direito {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin-left: 200px;
+}
+
+.container-ias {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  transform: scale(0.8);
+}
+
+.ias {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+.btn-plus {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 40px;
+  width: 55px;
+  height: 55px;
+  border-radius: 20px;
+  border: none;
+  color: #fff;
+  background-color: rgba(46, 51, 114, 0.55);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-plus:hover {
+  transform: scale(1.08);
+  filter: brightness(1.2);
+  box-shadow: 0px 0px 25px rgba(81, 88, 182, 0.3);
+}
+
+.btn-plus:active {
+  transform: scale(0.95);
+}
+
+.ia-2 {
+  transform: translate(-50px);
+}
+
+.ia-3 {
+  transform: translate(-100px);
+}
+
+.ia-4 {
+  transform: translate(-50px);
+}
+
+.ia-7 {
+  transform: translate(50px);
+}
+
+.ia-8 {
+  transform: translate(100px);
+}
+
+.ia-9 {
+  transform: translate(50px);
+}
+
+/* Footer styles - Footer styles - Footer styles - Footer styles - Footer styles - Footer styles - */
+
+.site-footer {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 18, 1) 0%,
+    rgba(6, 8, 16, 1) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 36px 60px;
+  margin-top: 150px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 100%;
+}
+.footer-left {
+  flex-direction: column;
+  display: flex;
+  align-items: start;
+  gap: 14px;
+}
+
+.footer-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.footer-tag {
+  font-size: 13px;
+  color: rgba(209, 186, 255, 0.6);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: end;
+  flex-direction: column;
+  gap: 15px;
+}
+.footer-nav a {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.footer-nav a:hover {
+  color: #c9c0ff;
+}
+.footer-right {
+  color: rgba(209, 186, 255, 0.5);
+  font-size: 14px;
+  align-items: center;
+  text-align: center;
+  margin-top: 15px;
+}
+
+@media (max-width: 900px) {
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  .footer-nav a {
+    margin: 0 8px;
+  }
+}
